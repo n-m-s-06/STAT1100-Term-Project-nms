@@ -16,6 +16,8 @@ output:
 ### Team 3 members:
 
 ```{r echo=FALSE}
+# echo=FALSE hides code block
+# block displays authors table
 knitr::kable(data.frame(
   Full_Name = c("Angelica Asne", "Darsha Fernando", "Maya Holzhaus", "Natalie Scarfe"),
   Langara_ID = c("100435715","100449516","100436159","100446202"),
