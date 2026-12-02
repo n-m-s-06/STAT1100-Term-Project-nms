@@ -30,6 +30,9 @@ library(here)
 heart_data <- read.csv(here("data","heart_cleaned.csv"))
 ```
 
+We start by loading the pre-cleaned data file into a dataframe so that it 
+can be processed.
+
 #Balanced 80/20 Data Partitioning
 
 ```{r}
