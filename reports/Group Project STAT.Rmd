@@ -132,7 +132,7 @@ sensitivity<-TP/(TP+FN)
 cat("\nSensitivity:",round(sensitivity*100,2),"%\n")
 ```
 
-
+To calculate the sensitivity, we found the true positive values(TP) and false negative values(FN). Then we divide TP value by the addition of (TP+FN). Then calculate the sensitivity percentage.
 
 
 
