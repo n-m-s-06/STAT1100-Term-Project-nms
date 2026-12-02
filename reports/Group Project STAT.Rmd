@@ -93,6 +93,7 @@ tuned_tree<-train(target~.,data=train_data,method="rpart",trControl=cv_settings,
 plot(tuned_tree,main="Cross-Validation Acuracy vs. Complexity Parameter(CP)")
 ```
 
+We use 10-fold cross validation method to test how well the model predicts new unseen data.
 #Unseen predictions and Matrix Table Evaluation
 
 ```{r}
