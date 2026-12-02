@@ -105,6 +105,11 @@ We use 10-fold cross validation method to test how well the model predicts new u
 rpart.plot(tuned_tree$finalModel)
 ```
 
+primary splitting variables\
+**thal** - Thalassemia\
+**ca** - number of major vessels\
+**cp** - chest pain type
+
 #Unseen predictions and Matrix Table Evaluation
 
 ```{r}
