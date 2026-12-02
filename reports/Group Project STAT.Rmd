@@ -133,6 +133,18 @@ cat("\nSensitivity:",round(sensitivity*100,2),"%\n")
 ```
 
 To calculate the sensitivity, we found the true positive values(TP) and false negative values(FN). Then we divide TP value by the addition of (TP+FN). Then calculate the sensitivity percentage.
+ 
+#Calculate specificity
+
+```{r}
+TN<-confusion_table["No Disease","No Disease"]
+FP<-confusion_table["No Disease","Disease"]
+specificity<-TN/(TN+FP)
+cat("\nspecificity:",round(specificity*100,2),"%\n")
+```
+
+ 
+ 
 
 
 
