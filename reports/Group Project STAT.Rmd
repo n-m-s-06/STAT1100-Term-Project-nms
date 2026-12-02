@@ -107,6 +107,11 @@ print("---Test Set Confusion Matrix Table---")
 print(confusion_table)
 ```
 
+To evaluate the tuned decision tree on unseen data, we used predict() to generate 
+class predictions for test_data and table() to create a confusion matrix to compare
+the predictions against the actual data.
+
+
 #Calculate final test accuracy rate from the table metrics
 
 ```{r}
