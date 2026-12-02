@@ -43,12 +43,17 @@ confusion_table<-table(Actual=test_data$target,Predicted=predictions)
 print("---Test Set Confusion Matrix Table---")
 print(confusion_table)
 
+# Specificity Calculations
+
+true_neg = confusion_table[4]
+false_pos = confusion_table[2]
+specificity = true_neg / (true_neg+false_pos)
+
 correct_counts<-sum(diag(confusion_table))
 total_counts<-sum(confusion_table)
 test_accuracy<-correct_counts/total_counts
 
 cat("\nFinal Calculated Test Accuracy Rate:",round(test_accuracy*100,2), "%\n")
-
-
+cat("\n Specificity of Table: ", specificity )
 
 
