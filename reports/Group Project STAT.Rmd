@@ -29,7 +29,6 @@ GitHub Repository: https://github.com/n-m-s-06/STAT1100-Term-Project-nms.git
 
 # Data Cleaning Summary 
 
-TODO
 
 # Code and explanations
 
@@ -48,7 +47,7 @@ library(here)
 heart_data <- read.csv(here("data","heart_cleaned.csv"))
 ```
 
-We start by loading the pre-cleaned data file into a dataframe so that it 
+We start by loading the pre-cleaned data file into a data frame so that it 
 can be processed.
 
 #Balanced 80/20 Data Partitioning
@@ -60,7 +59,8 @@ train_data<-heart_data[train_index,]
 test_data<-heart_data[-train_index,]
 ```
 
-# Store `train` and `test` data as csv files
+We separated data into 80% train data and 20% test data. 
+
 
 #10-Fold Cross-Validation
 
