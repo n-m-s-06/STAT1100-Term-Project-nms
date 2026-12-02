@@ -143,6 +143,7 @@ specificity<-TN/(TN+FP)
 cat("\nspecificity:",round(specificity*100,2),"%\n")
 ```
 
+To calculate specificity, we found the true negative value(TN) and false positive value(FP). Then we divide TN value by (TN+FP) and then calculate the sensitivity percentage.
  
  
 
