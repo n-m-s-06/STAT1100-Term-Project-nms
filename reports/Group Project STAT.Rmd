@@ -81,7 +81,9 @@ train_data<-heart_data[train_index,]
 test_data<-heart_data[-train_index,]
 ```
 
-We separated data into 80% train data and 20% test data. 
+We separated heart_data into 80% train data and 20% test data using 
+createDataPartition() from the caret package. Setting set.seed(123) ensures the 
+split is reproducible and we include all the rows listed as train_index for the train data and exclude all the rows listed as train_index from the test data.
 
 
 #10-Fold Cross-Validation
