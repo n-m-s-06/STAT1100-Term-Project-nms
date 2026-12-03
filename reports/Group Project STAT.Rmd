@@ -37,11 +37,12 @@ heart_data <- unique(heart_data)
 
 heart_data$target <- factor(heart_data$target, levels = c(0, 1), labels = c("No_Disease", "Disease"))
 ```
-The first line removes all duplicate lines, which cuts the number of lines 
+The first line removed all duplicate lines, which cut the number of lines 
 down from 1025 all the way down to 302. 
 
-The second line re-formats the 'target' column into a cleanly labelled 
-factor, where it used to be a numerical value consisting of only 0 or 1.
+The second line re-formatted the 'target' column into a cleanly labelled 
+factor, where it had previously been a numerical value consisting of only 
+0 or 1.
 
 
 # Code and explanations
@@ -63,7 +64,7 @@ heart_data <- read.csv(here("data","heart_cleaned.csv"))
 ```
 
 We started by loading the pre-cleaned data file into a data frame so that it 
-can be processed.
+could be processed.
 
 ## Partitioning data
 
@@ -76,7 +77,7 @@ test_data<-heart_data[-train_index,]
 
 We separated heart_data into 80% train data and 20% test data using 
 createDataPartition() from the caret package. Setting set.seed(123) ensured the 
-split is reproducible and we included all the rows listed as train_index for the 
+split was reproducible and we included all the rows listed as train_index for the 
 train data and excluded all the rows listed as train_index from the test data.
 
 
@@ -93,10 +94,12 @@ plot(tuned_tree,main="Cross-Validation Acuracy vs. Complexity Parameter(CP)")
 
 We used 10-fold cross validation method to test how well the model predicts new 
 unseen data. Cross-validation is a technique in machine learning. These are the 
-steps of how it works with an example of a 10fold: first it divides your dataset 
-into 10 equal groups. It trains the 9 groups and leaves the 10th for testing at 
-the end. This repeats 10 times until every group has been tested. Lastly, it
-calculates the total average performance.
+steps of how it works with an example of a 10fold: first, it divides your dataset 
+into 10 equal groups. It then trains the model on 9 groups added together and 
+leaves the 10th for testing at the end. This repeats 10 times until every group
+has been tested. Lastly, it calculates the total average performance. This is
+repeated with each assigned value for the complexity parameter, and the value 
+resulting in the highest accuracy is used as the final decision tree.
 
 ## Tree visualization
 
@@ -104,7 +107,7 @@ calculates the total average performance.
 rpart.plot(tuned_tree$finalModel)
 ```
 
-primary splitting variables\
+Primary splitting variables:\
 **thal** - Thalassemia\
 **ca** - number of major vessels\
 **cp** - chest pain type
