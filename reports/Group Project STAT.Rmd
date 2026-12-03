@@ -14,10 +14,6 @@ output:
 *******
 TO DO LIST
 *******
-- add specificity calculations from predictive-modelling.R
-- make sensitivity calculation code and add to report
-- write descriptions of all code
-- visualization of tree
 - polish formatting
 
 # Author information
