@@ -11,10 +11,6 @@ output:
 # knitr::opts_chunk$set(echo = TRUE)
 ```
 
-*******
-TO DO LIST
-*******
-- polish formatting
 
 # Author information
 
