@@ -83,7 +83,8 @@ test_data<-heart_data[-train_index,]
 
 We separated heart_data into 80% train data and 20% test data using 
 createDataPartition() from the caret package. Setting set.seed(123) ensures the 
-split is reproducible and we include all the rows listed as train_index for the train data and exclude all the rows listed as train_index from the test data.
+split is reproducible and we include all the rows listed as train_index for the 
+train data and exclude all the rows listed as train_index from the test data.
 
 
 
@@ -97,7 +98,10 @@ tuned_tree<-train(target~.,data=train_data,method="rpart",trControl=cv_settings,
 plot(tuned_tree,main="Cross-Validation Acuracy vs. Complexity Parameter(CP)")
 ```
 
-We use 10-fold cross validation method to test how well the model predicts new unseen data.
+We use 10-fold cross validation method to test how well the model predicts new 
+unseen data. Cross-validation is a technique in machine learning. It is useful 
+for testing how well a model performs on new data that has been introduced. It
+determines whether a model can make reliable predictions.  
 
 #Tree visualization
 
