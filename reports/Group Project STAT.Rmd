@@ -66,7 +66,7 @@ library(here)
 heart_data <- read.csv(here("data","heart_cleaned.csv"))
 ```
 
-We start by loading the pre-cleaned data file into a data frame so that it 
+We started by loading the pre-cleaned data file into a data frame so that it 
 can be processed.
 
 ## Partitioning data
@@ -79,9 +79,9 @@ test_data<-heart_data[-train_index,]
 ```
 
 We separated heart_data into 80% train data and 20% test data using 
-createDataPartition() from the caret package. Setting set.seed(123) ensures the 
-split is reproducible and we include all the rows listed as train_index for the 
-train data and exclude all the rows listed as train_index from the test data.
+createDataPartition() from the caret package. Setting set.seed(123) ensured the 
+split is reproducible and we included all the rows listed as train_index for the 
+train data and excluded all the rows listed as train_index from the test data.
 
 
 
@@ -95,7 +95,7 @@ tuned_tree<-train(target~.,data=train_data,method="rpart",trControl=cv_settings,
 plot(tuned_tree,main="Cross-Validation Acuracy vs. Complexity Parameter(CP)")
 ```
 
-We use 10-fold cross validation method to test how well the model predicts new 
+We used 10-fold cross validation method to test how well the model predicts new 
 unseen data. Cross-validation is a technique in machine learning. These are the 
 steps of how it works with an example of a 10fold: first it divides your dataset 
 into 10 equal groups. It trains the 9 groups and leaves the 10th for testing at 
@@ -136,7 +136,9 @@ test_accuracy<-correct_counts/total_counts
 cat("\nFinal Calculated Test Accuracy Rate:",round(test_accuracy*100,2), "%\n")
 ```
 
-To measure the model's overall test accuracy, we divide the sum of the confusion matrix's correct predictions by the total number of observations in the test. Then calculate the final test accuracy percentage.
+To measure the model's overall test accuracy, we divided the sum of the confusion
+matrix's correct predictions by the total number of observations in the test. Then 
+we calculated the final test accuracy percentage.
 
 ## Calculation of final sensitivity
 
@@ -147,7 +149,9 @@ sensitivity<-TP/(TP+FN)
 cat("\nSensitivity:",round(sensitivity*100,2),"%\n")
 ```
 
-To calculate the sensitivity, we found the true positive values(TP) and false negative values(FN). Then we divide TP value by the addition of (TP+FN). Then calculate the sensitivity percentage.
+To calculate the sensitivity, we found the true positive values(TP) and false
+negative values(FN). Then we divided TP value by the addition of (TP+FN). Then 
+we calculated the sensitivity percentage.
  
 ## Calculation of final specificity
 
@@ -158,7 +162,9 @@ specificity<-TN/(TN+FP)
 cat("\nspecificity:",round(specificity*100,2),"%\n")
 ```
 
-To calculate specificity, we found the true negative value(TN) and false positive value(FP). Then we divide TN value by (TN+FP) and then calculate the sensitivity percentage.
+To calculate specificity, we found the true negative value(TN) and false positive
+value(FP). Then we divided TN value by (TN+FP) and then calculate the sensitivity
+percentage.
  
  
 
