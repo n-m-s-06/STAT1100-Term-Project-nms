@@ -7,11 +7,6 @@ output:
   word_document: default
 ---
 
-```{r setup, include=FALSE}
-# knitr::opts_chunk$set(echo = TRUE)
-```
-
-
 # Author information
 
 ### Team 3 members:
@@ -29,7 +24,7 @@ knitr::kable(data.frame(
 GitHub Repository: https://github.com/n-m-s-06/STAT1100-Term-Project-nms.git
 
 
-# Data Cleaning Summary 
+# Data cleaning summary 
 
 We cleaned the original dataset by running the following code:
 ```
@@ -86,7 +81,6 @@ training data while excluding them from the test data.
 cv_settings<-trainControl(method="cv",number=10)
 tuned_tree<-train(target~.,data=train_data,method="rpart",trControl=cv_settings,
                   tuneLength=10)
-plot(tuned_tree,main="Cross-Validation Accuracy vs. Complexity Parameter(CP)")
 ```
 
 We used 10-fold cross validation method to test how well the model predicts new 
@@ -97,6 +91,12 @@ together and leaves the 10th for testing at the end. This repeats 10 times until
 every grouphas been tested. Lastly, it calculates the total average performance. 
 This isrepeated with each assigned value for the complexity parameter, and the 
 value resulting in the highest accuracy is used as the final decision tree.
+
+### Tuning visualization
+
+```{r}
+plot(tuned_tree,main="Cross-Validation Accuracy vs. Complexity Parameter(CP)")
+```
 
 ### Tree visualization
 
@@ -154,7 +154,7 @@ we calculated the sensitivity percentage.
 TN<-confusion_table["No Disease","No Disease"]
 FP<-confusion_table["No Disease","Disease"]
 specificity<-TN/(TN+FP)
-cat("specificity:",round(specificity*100,2),"%\n")
+cat("Specificity:",round(specificity*100,2),"%\n")
 ```
 
 To calculate specificity, we found the true negative value(TN) and false positive
@@ -162,9 +162,33 @@ value(FP). Then we divided TN value by (TN+FP) and then calculate the sensitivit
 percentage.
 
 
- 
+# Final summary
 
+### Visualizations
 
+Accuracy as a function of the Complexity Parameter:
+```{r}
+plot(tuned_tree,main="Cross-Validation Accuracy vs. Complexity Parameter(CP)")
+```
+
+Final decision tree:
+```{r}
+rpart.plot(tuned_tree$finalModel)
+```
+
+### Confusion Matrix
+
+```{r}
+print("---Test Set Confusion Matrix Table---"); print(confusion_table)
+```
+
+### Decision tree performance statistics
+
+```{r}
+cat("Final Calculated Test Accuracy Rate:",round(test_accuracy*100,2), "%\n")
+cat("Final Calculated Sensitivity:",round(sensitivity*100,2),"%\n")
+cat("Final Calculated Specificity:",round(specificity*100,2),"%\n")
+```
 
 
 
