@@ -95,9 +95,11 @@ plot(tuned_tree,main="Cross-Validation Acuracy vs. Complexity Parameter(CP)")
 ```
 
 We use 10-fold cross validation method to test how well the model predicts new 
-unseen data. Cross-validation is a technique in machine learning. It is useful 
-for testing how well a model performs on new data that has been introduced. It
-determines whether a model can make reliable predictions.  
+unseen data. Cross-validation is a technique in machine learning. These are the 
+steps of how it works with an example of a 10fold: first it divides your dataset 
+into 10 equal groups. It trains the 9 groups and leaves the 10th for testing at 
+the end. This repeats 10 times until every group has been tested. Lastly, it
+calculates the total average performance.
 
 #Tree visualization
 
