@@ -50,7 +50,7 @@ factor, where it used to be a numerical value consisting of only 0 or 1.
 
 # Code and explanations
 
-#Load required passages
+## Load required packages
 
 ```{r}
 library(caret)
@@ -59,7 +59,8 @@ library(tidyverse)
 library(rpart.plot)
 library(here)
 ```
-#Load and clean Clinical Health Data
+
+## Load dataset 
 
 ```{r}
 heart_data <- read.csv(here("data","heart_cleaned.csv"))
@@ -68,7 +69,7 @@ heart_data <- read.csv(here("data","heart_cleaned.csv"))
 We start by loading the pre-cleaned data file into a data frame so that it 
 can be processed.
 
-#Balanced 80/20 Data Partitioning
+## Partitioning data
 
 ```{r}
 set.seed(123)
@@ -85,7 +86,7 @@ train data and exclude all the rows listed as train_index from the test data.
 
 
 
-#10-Fold Cross-Validation
+## Training model with 10-fold cross-validation
 
 ```{r}
 cv_settings<-trainControl(method="cv",number=10)
@@ -101,7 +102,7 @@ into 10 equal groups. It trains the 9 groups and leaves the 10th for testing at
 the end. This repeats 10 times until every group has been tested. Lastly, it
 calculates the total average performance.
 
-#Tree visualization
+## Tree visualization
 
 ```{r}
 rpart.plot(tuned_tree$finalModel)
@@ -112,7 +113,7 @@ primary splitting variables\
 **ca** - number of major vessels\
 **cp** - chest pain type
 
-#Unseen predictions and Matrix Table Evaluation
+## Test data predictions and confusion matrix evaluation
 
 ```{r}
 predictions<-predict(tuned_tree,newdata = test_data)
@@ -126,7 +127,7 @@ class predictions for test_data and table() to create a confusion matrix to comp
 the predictions against the actual data.
 
 
-#Calculate final test accuracy rate from the table metrics
+## Calculation of final test accuracy rate 
 
 ```{r}
 correct_counts<-sum(diag(confusion_table))
@@ -137,7 +138,7 @@ cat("\nFinal Calculated Test Accuracy Rate:",round(test_accuracy*100,2), "%\n")
 
 To measure the model's overall test accuracy, we divide the sum of the confusion matrix's correct predictions by the total number of observations in the test. Then calculate the final test accuracy percentage.
 
-#Calculate sensitivity
+## Calculation of final sensitivity
 
 ```{r}
 TP<-confusion_table["Disease","Disease"]
@@ -148,7 +149,7 @@ cat("\nSensitivity:",round(sensitivity*100,2),"%\n")
 
 To calculate the sensitivity, we found the true positive values(TP) and false negative values(FN). Then we divide TP value by the addition of (TP+FN). Then calculate the sensitivity percentage.
  
-#Calculate specificity
+## Calculation of final specificity
 
 ```{r}
 TN<-confusion_table["No Disease","No Disease"]
