@@ -47,7 +47,7 @@ factor, where it had previously been a numerical value consisting of only
 
 # Code and explanations
 
-## Load required packages
+### Loading required packages
 
 ```{r}
 library(caret)
@@ -57,7 +57,7 @@ library(rpart.plot)
 library(here)
 ```
 
-## Load dataset 
+### Loading dataset 
 
 ```{r}
 heart_data <- read.csv(here("data","heart_cleaned.csv"))
@@ -66,7 +66,7 @@ heart_data <- read.csv(here("data","heart_cleaned.csv"))
 We started by loading the pre-cleaned data file into a data frame so that it 
 could be processed.
 
-## Partitioning data
+### Data partitioning
 
 ```{r}
 set.seed(123)
@@ -77,13 +77,11 @@ test_data<-heart_data[-train_index,]
 
 We separated heart_data into 80% train data and 20% test data using 
 createDataPartition() from the caret package. Setting set.seed(123) ensured the 
-split was reproducible and we included all the rows listed as train_index for the 
-train data and excluded all the rows listed as train_index from the test data.
+split was reproducible, and we included all the rows listed as train_index in the 
+training data while excluding them from the test data.
 
 
-
-
-## Training model with 10-fold cross-validation
+### Model training using 10-fold cross-validation
 
 ```{r}
 cv_settings<-trainControl(method="cv",number=10)
@@ -101,7 +99,7 @@ has been tested. Lastly, it calculates the total average performance. This is
 repeated with each assigned value for the complexity parameter, and the value 
 resulting in the highest accuracy is used as the final decision tree.
 
-## Tree visualization
+### Tree visualization
 
 ```{r}
 rpart.plot(tuned_tree$finalModel)
@@ -112,13 +110,12 @@ Primary splitting variables:\
 **ca** - number of major vessels\
 **cp** - chest pain type
 
-## Test data predictions and confusion matrix evaluation
+### Test data predictions and confusion matrix evaluation
 
 ```{r}
 predictions<-predict(tuned_tree,newdata = test_data)
 confusion_table<-table(Actual=test_data$target,Predicted=predictions)
-print("---Test Set Confusion Matrix Table---")
-print(confusion_table)
+print("---Test Set Confusion Matrix Table---"); print(confusion_table)
 ```
 
 To evaluate the tuned decision tree on unseen data, we used predict() to generate 
@@ -126,45 +123,46 @@ class predictions for test_data and table() to create a confusion matrix to comp
 the predictions against the actual data.
 
 
-## Calculation of final test accuracy rate 
+### Calculation of final test accuracy rate 
 
 ```{r}
 correct_counts<-sum(diag(confusion_table))
 total_counts<-sum(confusion_table)
 test_accuracy<-correct_counts/total_counts
-cat("\nFinal Calculated Test Accuracy Rate:",round(test_accuracy*100,2), "%\n")
+cat("Final Calculated Test Accuracy Rate:",round(test_accuracy*100,2), "%\n")
 ```
 
 To measure the model's overall test accuracy, we divided the sum of the confusion
 matrix's correct predictions by the total number of observations in the test. Then 
 we calculated the final test accuracy percentage.
 
-## Calculation of final sensitivity
+### Calculation of final sensitivity
 
 ```{r}
 TP<-confusion_table["Disease","Disease"]
 FN<-confusion_table["Disease","No Disease"]
 sensitivity<-TP/(TP+FN)
-cat("\nSensitivity:",round(sensitivity*100,2),"%\n")
+cat("Sensitivity:",round(sensitivity*100,2),"%\n")
 ```
 
 To calculate the sensitivity, we found the true positive values(TP) and false
 negative values(FN). Then we divided TP value by the addition of (TP+FN). Then 
 we calculated the sensitivity percentage.
  
-## Calculation of final specificity
+### Calculation of final specificity
 
 ```{r}
 TN<-confusion_table["No Disease","No Disease"]
 FP<-confusion_table["No Disease","Disease"]
 specificity<-TN/(TN+FP)
-cat("\nspecificity:",round(specificity*100,2),"%\n")
+cat("specificity:",round(specificity*100,2),"%\n")
 ```
 
 To calculate specificity, we found the true negative value(TN) and false positive
 value(FP). Then we divided TN value by (TN+FP) and then calculate the sensitivity
 percentage.
- 
+
+
  
 
 
