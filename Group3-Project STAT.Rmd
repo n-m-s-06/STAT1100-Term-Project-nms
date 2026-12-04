@@ -1,0 +1,194 @@
+---
+title: "STAT 1100 Group Project"
+author: "Team #3" 
+date: "November 26, 2026"
+output:
+  word_document: default
+  html_document: default
+---
+
+# Author information
+
+### Team 3 members:
+
+```{r echo=FALSE}
+# echo=FALSE hides code block
+# block displays authors table
+knitr::kable(data.frame(
+  Full_Name = c("Angelica Asne", "Darsha Fernando", "Maya Holzhaus", "Natalie Scarfe"),
+  Langara_ID = c("100435715","100449516","100436159","100446202"),
+  GitHub_User = c("anobas","WF1992-STAT","mayaholzhaus","n-m-s-06")
+))
+```
+
+GitHub Repository: https://github.com/n-m-s-06/STAT1100-Term-Project-nms.git
+
+
+# Data cleaning summary 
+
+We cleaned the original dataset by running the following code:
+```{r}
+heart_data <- unique(heart_data)
+
+heart_data$target <- factor(heart_data$target, levels = c(0, 1), labels = c("No_Disease", "Disease"))
+```
+The first line removed all duplicate lines, which cut the number of lines 
+down from 1025 all the way down to 302. 
+
+The second line re-formatted the 'target' column into a cleanly labelled 
+factor, where it had previously been a numerical value consisting of only 
+0 or 1.
+
+
+# Code and explanations
+
+### Loading required packages
+
+```{r}
+library(caret)
+library(rpart)
+library(tidyverse)
+library(rpart.plot)
+library(here)
+```
+
+### Loading dataset 
+
+```{r}
+heart_data <- read.csv(here("data","heart_cleaned.csv"))
+```
+
+We started by loading the pre-cleaned data file into a data frame so that it 
+could be processed.
+
+### Data partitioning
+
+```{r}
+set.seed(123)
+train_index<-createDataPartition(heart_data$target,p=0.80,list=FALSE)
+train_data<-heart_data[train_index,]
+test_data<-heart_data[-train_index,]
+```
+
+We separated heart_data into 80% train data and 20% test data using 
+createDataPartition() from the caret package. Setting set.seed(123) ensured the 
+split was reproducible, and we included all the rows listed as train_index in the 
+training data while excluding them from the test data.
+
+### Model training using 10-fold cross-validation
+
+```{r}
+cv_settings<-trainControl(method="cv",number=10)
+tuned_tree<-train(target~.,data=train_data,method="rpart",trControl=cv_settings,
+                  tuneLength=10)
+```
+
+We used 10-fold cross validation method to test how well the model predicts new 
+unseen data. Cross-validation is a technique in machine learning. These are the 
+steps of how it works with an example of a 10-fold process: first, it divides 
+your dataset into 10 equal groups. It then trains the model on 9 groups added
+together and leaves the 10th for testing at the end. This repeats 10 times until
+every grouphas been tested. Lastly, it calculates the total average performance. 
+This isrepeated with each assigned value for the complexity parameter, and the 
+value resulting in the highest accuracy is used as the final decision tree.
+
+### Tuning visualization
+
+```{r}
+plot(tuned_tree,main="Cross-Validation Accuracy vs. Complexity Parameter(CP)")
+```
+
+### Tree visualization
+
+```{r}
+rpart.plot(tuned_tree$finalModel)
+```
+
+Primary splitting variables:\
+**thal** - Thalassemia\
+**ca** - number of major vessels\
+**cp** - chest pain type
+
+### Test data predictions and confusion matrix evaluation
+
+```{r}
+predictions<-predict(tuned_tree,newdata = test_data)
+confusion_table<-table(Actual=test_data$target,Predicted=predictions)
+print("---Test Set Confusion Matrix Table---"); print(confusion_table)
+```
+
+To evaluate the tuned decision tree on unseen data, we used predict() to generate 
+class predictions for test_data and table() to create a confusion matrix to compare
+the predictions against the actual data.
+
+
+### Calculation of final test accuracy rate 
+
+```{r}
+correct_counts<-sum(diag(confusion_table))
+total_counts<-sum(confusion_table)
+test_accuracy<-correct_counts/total_counts
+cat("Final Calculated Test Accuracy Rate:",round(test_accuracy*100,2), "%\n")
+```
+
+To measure the model's overall test accuracy, we divided the sum of the confusion
+matrix's correct predictions by the total number of observations in the test. Then 
+we calculated the final test accuracy percentage.
+
+### Calculation of final sensitivity
+
+```{r}
+TP<-confusion_table["Disease","Disease"]
+FN<-confusion_table["Disease","No Disease"]
+sensitivity<-TP/(TP+FN)
+cat("Sensitivity:",round(sensitivity*100,2),"%\n")
+```
+
+To calculate the sensitivity, we found the true positive values(TP) and false
+negative values(FN). Then we divided TP value by the addition of (TP+FN). Then 
+we calculated the sensitivity percentage.
+ 
+### Calculation of final specificity
+
+```{r}
+TN<-confusion_table["No Disease","No Disease"]
+FP<-confusion_table["No Disease","Disease"]
+specificity<-TN/(TN+FP)
+cat("Specificity:",round(specificity*100,2),"%\n")
+```
+
+To calculate specificity, we found the true negative value(TN) and false positive
+value(FP). Then we divided TN value by (TN+FP) and then calculate the sensitivity
+percentage.
+
+
+# Final summary
+
+### Visualizations
+
+Accuracy as a function of the Complexity Parameter:
+```{r}
+plot(tuned_tree,main="Cross-Validation Accuracy vs. Complexity Parameter(CP)")
+```
+
+Final decision tree:
+```{r}
+rpart.plot(tuned_tree$finalModel)
+```
+
+### Confusion Matrix
+
+```{r}
+print("---Test Set Confusion Matrix Table---"); print(confusion_table)
+```
+
+### Decision tree performance statistics
+
+```{r}
+cat("Final Calculated Test Accuracy Rate:",round(test_accuracy*100,2), "%\n")
+cat("Final Calculated Sensitivity:",round(sensitivity*100,2),"%\n")
+cat("Final Calculated Specificity:",round(specificity*100,2),"%\n")
+```
+
+
+
